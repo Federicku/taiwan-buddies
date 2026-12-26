@@ -252,7 +252,7 @@ footer p{margin:4px 0}
 {
 const CREW=["Lloyd","Jepoy","Kai","Ellie","Ricca","Jim"];
 const SHEET="https://docs.google.com/spreadsheets/d/1bDLVVRSaTFB4qyqWxfPGwNL1jJRCursmpUY6DPA-QLU/edit?gid=568145730#gid=568145730";
-const HOTEL={zh:"台北市萬華區漢中街116號",map:"Hotel Puri Ximen No. 116 Hanzhong Street Taipei"};
+const HOTEL={zh:"台北市萬華區西寧南路34號",map:"No. 34 Xining South Road, Wanhua District, Taipei 108"};
 
 const FLIGHTS=[
  {dir:"GOING",from:"MNL",fromN:"Manila, Terminal 1",to:"KHH",toN:"Kaohsiung",air:"AirAsia",no:"Z2 132",date:"Sat, Jan 16",dep:"3:00 PM",arr:"5:00 PM",term:"T1",ref:"WEWQRJ",status:"Fully paid",paid:true,color:"#C8372D"},
@@ -260,7 +260,7 @@ const FLIGHTS=[
 ];
 const HOTELS=[
  {name:"CU Hotel Kaohsiung",city:"Kaohsiung",in:"Sat, Jan 16",out:"Mon, Jan 18",n:2,conf:"5751096489",pay:"Booked, unpaid. Pay at the hotel",total:27793,map:"CU Hotel Kaohsiung",color:"#E0632A"},
- {name:"Hotel Puri Ximen Branch",city:"Taipei, Ximending",in:"Mon, Jan 18",out:"Sun, Jan 24",n:6,conf:"6530780591",pay:"Booked, unpaid. Pay at the hotel",total:68719,addr:"No. 116, Hanzhong Street",zh:HOTEL.zh,map:HOTEL.map,color:"#1F2E5A"}
+ {name:"Home in 福星里",city:"Taipei, Ximending",in:"Mon, Jan 18",out:"Sun, Jan 24",n:6,conf:"",pay:"Check the booking app for payment",total:68719,addr:"No. 34, Xining Road, 福星里",zh:HOTEL.zh,map:HOTEL.map,color:"#1F2E5A"}
 ];
 
 /* stop: [start,end,title,note,extra]  extra: zh, map, sg (suggested), t (to confirm), items, link, next */
@@ -280,7 +280,7 @@ const DAYS=[
   S("13:00","15:00","Pier-2 Art Center + Hamasen","Orange Line to Sizihwan (O1) or Light Rail to Hamasen. Coffee: Shinhama Ekimae, a café in a 1921 bank.",{zh:"駁二藝術特區",map:"Pier-2 Art Center"}),
   S("15:00","19:30","Cijin Island","Ferry from Gushan Ferry Pier. Old street seafood, lighthouse, Rainbow Church. Sunset around 5:40 PM at Cijin Sunset Bar (happy hour 5–7 PM).",{zh:"旗津",map:"Gushan Ferry Pier Kaohsiung"}),
   S("20:00","20:45","Cijin → Hotel","Ferry back, Orange Line to Formosa Boulevard, Red Line to Kaohsiung Station. Early night: 6 AM checkout for Alishan.")]},
- {date:"2027-01-18",title:"Chiayi, Alishan, then Taipei",quip:"Up the mountain, down the mountain, train to Taipei. Legs: gone.",color:"#3F6B45",ico:"tree",sleep:"Hotel Puri Ximen",route:["Zuoying HSR","Chiayi","Alishan","Taipei"],
+ {date:"2027-01-18",title:"Chiayi, Alishan, then Taipei",quip:"Up the mountain, down the mountain, train to Taipei. Legs: gone.",color:"#3F6B45",ico:"tree",sleep:"Home in 福星里",route:["Zuoying HSR","Chiayi","Alishan","Taipei"],
   note:"Bus and HSR times are tentative. Book ahead for the group, and confirm lockers at Chiayi HSR.",stops:[
   S("06:00","07:00","Hotel → Zuoying HSR","Check out of CU Hotel. Bring all luggage.",{zh:"高鐵左營站",map:"HSR Zuoying Station"}),
   S("07:00","08:00","Zuoying → Chiayi HSR",null,{t:1,zh:"高鐵嘉義站",map:"HSR Chiayi Station"}),
@@ -295,7 +295,7 @@ const DAYS=[
   S("19:00","20:00","Dinner and luggage pickup"),
   S("20:00","21:30","Chiayi HSR → Taipei","HSR to Taipei Main Station.",{t:1,zh:"台北車站",map:"Taipei Main Station"}),
   S("21:30","22:00","Taipei Main → Hotel","Check in and rest.",{zh:HOTEL.zh,map:HOTEL.map})]},
- {date:"2027-01-19",title:"Old Taipei and Shilin",quip:"Temples at breakfast, dumplings at lunch, night market for dinner.",color:"#1F2E5A",ico:"bun",sleep:"Hotel Puri Ximen",route:["Longshan","CKS Hall","Din Tai Fung","Shilin"],stops:[
+ {date:"2027-01-19",title:"Old Taipei and Shilin",quip:"Temples at breakfast, dumplings at lunch, night market for dinner.",color:"#1F2E5A",ico:"bun",sleep:"Home in 福星里",route:["Longshan","CKS Hall","Din Tai Fung","Shilin"],stops:[
   S("07:00","08:00","Breakfast","Ximending, near the hotel.",{zh:"西門町",map:"Ximending Taipei"}),
   S("08:00","09:00","Longshan Temple","One MRT stop from Ximen. Calm in the morning.",{zh:"龍山寺",map:"Lungshan Temple Taipei"}),
   S("09:00","09:45","Bopiliao + Herb Alley","Next to the temple. Free. Old streets and herbal tea.",{zh:"剝皮寮歷史街區",map:"Bopiliao Historic Block"}),
@@ -309,7 +309,7 @@ const DAYS=[
   S("16:30","18:00","Jiantan Mountain Trail (sunset)","Jiantan Station, Exit 2. Short hike, Taipei 101 view.",{zh:"劍潭山",map:"Jiantan Mountain Trail"}),
   S("18:00","21:00","Shilin Night Market","Back at Jiantan Station. Don't miss Cixian Temple.",{zh:"士林夜市",map:"Shilin Night Market"}),
   S("21:00","21:30","Jiantan → Hotel","Red Line to Taipei Main, Blue Line to Ximen.")]},
- {date:"2027-01-20",title:"North Coast tour",panel:["p_lantern.jpg","From our calendar: Jan 20, Shifen sky lantern. Wish: more trips."],color:"#2F5F9E",ico:"lantern",sleep:"Hotel Puri Ximen",route:["Tiaoshi","Heping Island","Zhengbin","Shifen","Jiufen"],
+ {date:"2027-01-20",title:"North Coast tour",panel:["p_lantern.jpg","From our calendar: Jan 20, Shifen sky lantern. Wish: more trips."],color:"#2F5F9E",ico:"lantern",sleep:"Home in 福星里",route:["Tiaoshi","Heping Island","Zhengbin","Shifen","Jiufen"],
   note:"North Coast tour van. Shifen Waterfall's last entry is 4:30 PM, so cut time at Heping or Zhengbin if running late.",stops:[
   S("08:00","09:00","Breakfast","Near the hotel, Ximending."),
   S("09:00","10:00","Hotel → Tiaoshi Coast","Tour van, about 1 hr via Yangmingshan."),
@@ -324,7 +324,7 @@ const DAYS=[
   S("16:45","17:15","Shifen → Jiufen","About 30 min drive."),
   S("17:15","20:00","Jiufen Old Street + Dinner","Arrive at sunset. Lanterns light up after dark.",{zh:"九份老街",map:"Jiufen Old Street"}),
   S("20:00","21:00","Jiufen → Hotel","Van back to Ximending.")]},
- {date:"2027-01-21",title:"Nantou tour",panel:["p_sheep.jpg","From our calendar: Jan 21, fed the sheep. The sheep won."],color:"#B5822B",ico:"sheep",sleep:"Hotel Puri Ximen",route:["Hehuanshan","Qingjing","Puli"],
+ {date:"2027-01-21",title:"Nantou tour",panel:["p_sheep.jpg","From our calendar: Jan 21, fed the sheep. The sheep won."],color:"#B5822B",ico:"sheep",sleep:"Home in 福星里",route:["Hehuanshan","Qingjing","Puli"],
   note:"January is snow season on Hehuanshan. The road can close or need snow chains. If it can't push through, switch to Plan B: Taichung.",stops:[
   S("05:00","05:30","Grab-and-go breakfast","7-Eleven near the hotel. Eat in the van."),
   S("05:30","10:00","Hotel → Mt. Hehuanshan","Private van with a short highway rest stop."),
@@ -356,7 +356,7 @@ const DAYS=[
   S("20:30","21:00","Fengjia → Taichung HSR","Taxi or Uber, about 25 min."),
   S("21:00","22:00","HSR Taichung → Taipei","Book reserved seats ahead."),
   S("22:00","22:30","Taipei Main → Hotel","MRT Blue Line to Ximen.")]}},
- {date:"2027-01-22",title:"Wulai, Maokong and Raohe",quip:"Waterfall, gondola, night market, ramen. In that order.",color:"#2E8C8A",ico:"falls",sleep:"Hotel Puri Ximen",route:["Wulai","Maokong Gondola","Raohe","Ichiran"],stops:[
+ {date:"2027-01-22",title:"Wulai, Maokong and Raohe",quip:"Waterfall, gondola, night market, ramen. In that order.",color:"#2E8C8A",ico:"falls",sleep:"Home in 福星里",route:["Wulai","Maokong Gondola","Raohe","Ichiran"],stops:[
   S("08:00","08:30","Breakfast","Ximending, near the hotel."),
   S("08:30","10:00","Hotel → Wulai","Green Line to Xindian, then Bus 849 to the end. Winding road.",{zh:"烏來",map:"Wulai Bus Station"}),
   S("10:00","11:00","Wulai Scenic Train + Waterfall","Little train up to the waterfall.",{zh:"烏來台車",map:"Wulai Scenic Trolley"}),
@@ -369,7 +369,7 @@ const DAYS=[
   S("21:30","21:50","Raohe → Ichiran Ramen","Taxi about 15–20 min to Xinyi."),
   S("21:50","23:00","Ichiran Ramen","Xinyi District. Shorter line late at night.",{zh:"一蘭拉麵 台灣台北本店",map:"Ichiran Taipei"}),
   S("23:00","23:30","Ichiran → Hotel","Taxi or MRT back to Ximending.")]},
- {date:"2027-01-23",title:"Dadaocheng, hotpot and Tamsui",quip:"Old shophouses, slow coffee, spicy hotpot, river sunset.",color:"#D0598B",ico:"hill",sleep:"Hotel Puri Ximen",route:["Dihua Street","Red House","Mala Hotpot","Tamsui"],stops:[
+ {date:"2027-01-23",title:"Dadaocheng, hotpot and Tamsui",quip:"Old shophouses, slow coffee, spicy hotpot, river sunset.",color:"#D0598B",ico:"hill",sleep:"Home in 福星里",route:["Dihua Street","Red House","Mala Hotpot","Tamsui"],stops:[
   S("08:30","09:00","Breakfast","Ximending. Keep it light."),
   S("09:00","09:20","Ximen → Beimen","Green Line, 1 stop."),
   S("09:30","11:30","Dihua Street (Dadaocheng) + coffee","Taipei's oldest street, about 500 m north of Beimen Station. Coffee in an old shophouse: AKA café (No. 177, Sec. 1, Dihua St) or OKO Ecosystem Café, a street away and calmer.",{zh:"迪化街",map:"Dihua Street Taipei"}),
@@ -385,7 +385,7 @@ const DAYS=[
   S("19:30","20:15","Tamsui → Hotel","Red Line to Taipei Main, Blue Line to Ximen.")]},
  {date:"2027-01-24",title:"Beitou, Pokémon and Songshan",quip:"Last full day. Slow coffee, one more plushie, one last dinner.",color:"#5A4A8C",ico:"cake",route:["Beitou","Pokémon Center","Songshan Park","Hooters","Airport"],
   note:"Flight home is Mon, Jan 25 at 3:15 AM. Check out in the morning and leave luggage at the hotel front desk. The Beitou Hot Spring Museum is closed for renovation until about Oct 2027.",stops:[
-  S("08:30","09:30","Breakfast + check out","Leave luggage at the Hotel Puri Ximen front desk. Pick it up tonight."),
+  S("08:30","09:30","Breakfast + check out","Ask the host the day before if we can leave bags after check-out. Pick them up tonight."),
   S("09:30","10:15","Ximen → Xinbeitou","Blue Line to Taipei Main, Red Line to Beitou, then 1 stop on the Xinbeitou branch."),
   S("10:15","12:00","Beitou Library + Thermal Valley + Plum Garden","All free. Green wooden library in Beitou Park, steaming Thermal Valley up the road. The Hot Spring Museum is closed for renovation.",{zh:"北投地熱谷",map:"Beitou Thermal Valley"}),
   S("12:00","13:00","Lunch","Around Xinbeitou Station."),
@@ -395,7 +395,7 @@ const DAYS=[
   S("15:15","17:30","Songshan Cultural and Creative Park","Old tobacco factory turned art park: exhibits, design shops, cafés. Slow coffee here.",{zh:"松山文創園區",map:"Songshan Cultural and Creative Park"}),
   S("17:30","18:00","Songshan → Hooters","Taxi. Check the branch address."),
   S("18:00","20:30","Hooters (dinner)","Last group dinner. Trip awards and thank-you pages."),
-  S("20:30","21:15","Hooters → Hotel","Pick up luggage at Hotel Puri Ximen."),
+  S("20:30","21:15","Hooters → Hotel","Pick up our bags at the place in 福星里."),
   S("21:15","22:30","Repack + freshen up","Charge phones and power banks."),
   S("22:30","23:30","Hotel → Taoyuan Airport","Private van (book on Klook). The Airport MRT doesn't run late enough.",{zh:"桃園國際機場",map:"Taoyuan International Airport"}),
   S("03:15","05:50","Mon, Jan 25: Flight 5J 311","Cebu Pacific. Lands in Manila 5:50 AM.",{next:1})]}
@@ -403,7 +403,7 @@ const DAYS=[
 
 const EXP={
  flights:{label:"Flights",color:"#C8372D",items:[["MNL → KHH, AirAsia",6,4865.33,29192.00,"Fully paid","Paid before Oct 24"],["TPE → MNL, Cebu Pacific",6,7773.99,46643.93,"Booked, unpaid","Pay before Dec 20"]]},
- lodging:{label:"Hotels",color:"#1F2E5A",items:[["CU Hotel Kaohsiung",6,4632.17,27793.00,"Booked, unpaid","Pay at the hotel"],["Hotel Puri Ximen",6,11453.17,68719.00,"Booked, unpaid","Pay at the hotel"]]},
+ lodging:{label:"Hotels",color:"#1F2E5A",items:[["CU Hotel Kaohsiung",6,4632.17,27793.00,"Booked, unpaid","Pay at the hotel"],["Home in 福星里 (Ximen)",6,11453.17,68719.00,"Booked","Check the booking app"]]},
  acts:{label:"Activities and transport",color:"#3F6B45",items:[
   ["Gushan ferry",6,70,420,"Pending",""],["Alishan bus",6,500,3000,"Pending",""],["HSR Kaohsiung–Chiayi, round trip",3,1334,4002,"Pending","3 pairs for 6, discounted"],
   ["Chiayi–Alishan bus, round trip",6,933,5598,"Pending",""],["Alishan entrance",6,300,1800,"Pending",""],["HSR Kaohsiung–Taipei",3,1223,3669,"Pending","3 pairs for 6, discounted"],
@@ -424,7 +424,7 @@ const CHECK=[
  {g:"Book and confirm",items:[["HSR Zuoying → Chiayi and Chiayi → Taipei","Jan 18. Times still tentative"],["Bus 7329 both ways","9:30 AM up, 4:30 PM down"],["Lockers at Chiayi HSR"],["Old England Manor lunch","Jan 21, Nantou day"],["Mala Hotpot lunch for 6","Sat, Jan 23"],["Hooters table for 6","Sun, Jan 24"],["Airport van (Klook)","Sun night, leave 10:30 PM. Flight 3:15 AM Mon"],["Warm jackets","Alishan, Hehuanshan"],["EasyCard","At Kaohsiung Airport MRT"]]}
 ];
 
-const ZH={"瑞豐夜市":"Ruifeng Night Market","美麗島站 光之穹頂":"Formosa Boulevard Station, Dome of Light","迪化街":"Dihua Street","西門紅樓":"Ximen Red House","松山文創園區":"Songshan Cultural and Creative Park","高雄國際機場站":"Kaohsiung International Airport Station","蓮池潭":"Lotus Pond","駁二藝術特區":"Pier-2 Art District","旗津":"Cijin","高鐵左營站":"High Speed Rail Zuoying Station","高鐵嘉義站":"High Speed Rail Chiayi Station","阿里山國家森林遊樂區":"Alishan National Forest Recreation Area","沼平車站":"Zhaoping Station","姊妹潭":"Sister Ponds","神木車站":"Sacred Tree (Shenmu) Station","台北車站":"Taipei Main Station","台北市萬華區漢中街116號":"No. 116, Hanzhong Street, Wanhua District, Taipei City","西門町":"Ximending","龍山寺":"Longshan Temple","剝皮寮歷史街區":"Bopiliao Historic Block","中正紀念堂":"Chiang Kai-shek Memorial Hall","南門市場":"Nanmen Market","鼎泰豐 信義店":"Din Tai Fung, Xinyi branch","青田街":"Qingtian Street","士林官邸":"Shilin Official Residence","劍潭山":"Jiantan Mountain","士林夜市":"Shilin Night Market","跳石海岸":"Tiaoshi (Jump-stone) Coast","和平島地質公園":"Heping Island Geopark","正濱漁港":"Zhengbin Fishing Harbor","十分瀑布":"Shifen Waterfall","十分老街":"Shifen Old Street","九份老街":"Jiufen Old Street","合歡山 武嶺":"Hehuanshan, Wuling Pass","清境老英格蘭莊園":"Qingjing Old England Manor","清境高空觀景步道":"Qingjing Skywalk","清境農場 青青草原":"Qingjing Farm, Green Green Grassland","埔里":"Puli","高鐵台中站":"High Speed Rail Taichung Station","東昇觀光果園":"Dongsheng Tourist Orchard","宮原眼科":"Miyahara (old eye clinic)","彩虹眷村":"Rainbow Village","高美濕地":"Gaomei Wetlands","逢甲夜市":"Fengjia Night Market","烏來":"Wulai","烏來台車":"Wulai Scenic Trolley","雲仙樂園":"Yun Hsien Resort","烏來老街":"Wulai Old Street","貓空纜車 動物園站":"Maokong Gondola, Taipei Zoo Station","貓空":"Maokong","饒河街觀光夜市":"Raohe Street Night Market","一蘭拉麵 台灣台北本店":"Ichiran Ramen, Taipei main branch","劍潭站":"Jiantan Station","擎天崗":"Qingtiangang","馬辣頂級麻辣鴛鴦火鍋 西門店":"Mala Premium Spicy Hotpot, Ximen branch","淡水老街":"Tamsui Old Street","淡水漁人碼頭":"Tamsui Fisherman's Wharf","情人橋":"Lover's Bridge","北投地熱谷":"Beitou Thermal Valley","福隆海水浴場":"Fulong Beach","寶可夢中心 新光三越A11":"Pokémon Center, Shin Kong Mitsukoshi A11","遠東百貨 信義A13 14樓":"Far Eastern Department Store Xinyi A13, 14th floor","桃園國際機場":"Taoyuan International Airport"};
+const ZH={"瑞豐夜市":"Ruifeng Night Market","美麗島站 光之穹頂":"Formosa Boulevard Station, Dome of Light","迪化街":"Dihua Street","西門紅樓":"Ximen Red House","松山文創園區":"Songshan Cultural and Creative Park","高雄國際機場站":"Kaohsiung International Airport Station","蓮池潭":"Lotus Pond","駁二藝術特區":"Pier-2 Art District","旗津":"Cijin","高鐵左營站":"High Speed Rail Zuoying Station","高鐵嘉義站":"High Speed Rail Chiayi Station","阿里山國家森林遊樂區":"Alishan National Forest Recreation Area","沼平車站":"Zhaoping Station","姊妹潭":"Sister Ponds","神木車站":"Sacred Tree (Shenmu) Station","台北車站":"Taipei Main Station","台北市萬華區西寧南路34號":"No. 34, Xining Road, 福星里, Wanhua District, Taipei 108","西門町":"Ximending","龍山寺":"Longshan Temple","剝皮寮歷史街區":"Bopiliao Historic Block","中正紀念堂":"Chiang Kai-shek Memorial Hall","南門市場":"Nanmen Market","鼎泰豐 信義店":"Din Tai Fung, Xinyi branch","青田街":"Qingtian Street","士林官邸":"Shilin Official Residence","劍潭山":"Jiantan Mountain","士林夜市":"Shilin Night Market","跳石海岸":"Tiaoshi (Jump-stone) Coast","和平島地質公園":"Heping Island Geopark","正濱漁港":"Zhengbin Fishing Harbor","十分瀑布":"Shifen Waterfall","十分老街":"Shifen Old Street","九份老街":"Jiufen Old Street","合歡山 武嶺":"Hehuanshan, Wuling Pass","清境老英格蘭莊園":"Qingjing Old England Manor","清境高空觀景步道":"Qingjing Skywalk","清境農場 青青草原":"Qingjing Farm, Green Green Grassland","埔里":"Puli","高鐵台中站":"High Speed Rail Taichung Station","東昇觀光果園":"Dongsheng Tourist Orchard","宮原眼科":"Miyahara (old eye clinic)","彩虹眷村":"Rainbow Village","高美濕地":"Gaomei Wetlands","逢甲夜市":"Fengjia Night Market","烏來":"Wulai","烏來台車":"Wulai Scenic Trolley","雲仙樂園":"Yun Hsien Resort","烏來老街":"Wulai Old Street","貓空纜車 動物園站":"Maokong Gondola, Taipei Zoo Station","貓空":"Maokong","饒河街觀光夜市":"Raohe Street Night Market","一蘭拉麵 台灣台北本店":"Ichiran Ramen, Taipei main branch","劍潭站":"Jiantan Station","擎天崗":"Qingtiangang","馬辣頂級麻辣鴛鴦火鍋 西門店":"Mala Premium Spicy Hotpot, Ximen branch","淡水老街":"Tamsui Old Street","淡水漁人碼頭":"Tamsui Fisherman's Wharf","情人橋":"Lover's Bridge","北投地熱谷":"Beitou Thermal Valley","福隆海水浴場":"Fulong Beach","寶可夢中心 新光三越A11":"Pokémon Center, Shin Kong Mitsukoshi A11","遠東百貨 信義A13 14樓":"Far Eastern Department Store Xinyi A13, 14th floor","桃園國際機場":"Taoyuan International Airport"};
 
 /* ===== V2 UI ===== */
 const WK=["SUN","MON","TUE","WED","THU","FRI","SAT"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -497,7 +497,7 @@ document.getElementById("flights").innerHTML=FLIGHTS.map(f=>`<div class="card pa
 <div class="rt"><div><b>${f.from}</b><small>${esc(f.fromN)}</small></div>${PLANE}<div><b>${f.to}</b><small>${esc(f.toN)}</small></div></div>
 <div class="ft"><span>${esc(f.date)} · ${f.dep} → ${f.arr} · ${esc(f.air)}</span><span>Terminal ${esc(f.term)}${f.ref?` · Ref ${esc(f.ref)}`:""}</span><span class="${f.paid?"ok":"due"}">${esc(f.status)}</span></div></div>`).join("");
 document.getElementById("hotels").innerHTML=HOTELS.map(h=>`<div class="card stay" style="border-left-color:${h.color}"><h3>${esc(h.name)}</h3>
-<p><b>${esc(h.in)} → ${esc(h.out)} · ${h.n} night${h.n>1?"s":""}</b></p><p>${esc(h.city)}${h.addr?` · ${esc(h.addr)}`:""}</p><p>Confirmation: <b>${esc(h.conf)}</b></p><p>${esc(h.pay)} · ${peso(h.total)} total</p>
+<p><b>${esc(h.in)} → ${esc(h.out)} · ${h.n} night${h.n>1?"s":""}</b></p><p>${esc(h.city)}${h.addr?` · ${esc(h.addr)}`:""}</p>${h.conf?`<p>Confirmation: <b>${esc(h.conf)}</b></p>`:""}<p>${esc(h.pay)} · ${peso(h.total)} total</p>
 <div class="acts" style="margin-top:10px"><a href="${mapUrl(h.map)}" target="_blank" rel="noopener">${PINSVG}Map</a>${h.zh?`<button type="button" data-zh="${esc(h.zh)}" data-en="${esc(h.name)}">中文 address</button>`:""}</div></div>`).join("");
 document.getElementById("hotels").addEventListener("click",e=>{const z=e.target.closest("[data-zh]");if(z)openZh(z.dataset.zh,z.dataset.en,ZH[z.dataset.zh]);});
 
