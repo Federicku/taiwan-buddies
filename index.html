@@ -146,7 +146,7 @@ section{margin-top:34px}
 .chk span small{display:block;font-size:13px;color:var(--muted)}
 .pc{font:900 14px/1 var(--b);color:var(--muted);margin:0 0 10px}
 
-.sub{font:800 17px/1.2 var(--d,inherit);margin:22px 0 10px}
+.sub{font:400 22px/1.1 var(--d);margin:22px 0 10px}
 .cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .cl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}
 .cl b{display:block;font-weight:900}
@@ -215,7 +215,7 @@ footer p{margin:4px 0}
 <div class="h2"><h2>Money</h2></div>
 <p class="lead">Cost per person from the sheet. Food, MRT and shopping are extra.</p>
 <div class="card"><div class="bars" id="bars"></div><div class="tot"><b id="ptot"></b><span>per person, planned so far</span></div></div>
-<div class="card" style="margin-top:18px"><div class="pass"><div class="band" style="--c:var(--navy)"><span>WHO OWES WHOM</span><span>FLIGHTS</span></div></div><ul class="owe" id="owe"></ul></div>
+<div class="card" style="margin-top:18px"><div class="pass"><div class="band" style="--c:var(--navy)"><span>WHO OWES WHOM</span><span>FROM THE SHEET</span></div></div><ul class="owe" id="owe"></ul></div>
 <p class="note" id="paynote"></p>
 <h3 class="sub">Paying in Taiwan</h3>
 <ul class="cl" id="payt"></ul>
@@ -416,9 +416,10 @@ const EXP={
 const PERHEAD=[["Airfare",12639],["Travel tax",1600],["Accommodation",16085],["Activities and attractions",11250]];
 const PAYMENTS=[
  {date:"Sep 9, 2026",what:"Flight to Kaohsiung (AirAsia)",amt:29193,by:"Lloyd",share:4865.50,note:"Everyone has paid Lloyd back."},
- {date:"Nov 6, 2026",what:"Flight home (Cebu Pacific)",amt:46643.93,by:"Ellie",share:7773.99,note:"₱7,773.99 each. Kai and Jim marked paid in the row; balances still show them owing."}
+ {date:"Nov 6, 2026",what:"Flight home (Cebu Pacific)",amt:46643.93,by:"Ellie",share:7773.99,note:"₱7,773.99 each, still unpaid."},
+ {date:"Dec 25, 2026",what:"eSIMs for the other five (Xplori Chunghwa)",amt:3738,by:"Lloyd",share:747.60,note:"₱747.60 each, still unpaid."}
 ];
-const BAL=[["Lloyd",0],["Jepoy",0],["Kai",-7773.99],["Ellie",15547.98],["Ricca",0],["Jim",-7773.99]];
+const BAL=[["Lloyd",-4035.99],["Jepoy",-8521.59],["Kai",-8521.59],["Ellie",38122.34],["Ricca",-8521.59],["Jim",-8521.59]];
 
 const CHECK=[
  {g:"Documents",items:[["Passport"],["Company ID"],["Round-trip tickets"],["Round-trip luggage check-in"],["Round-trip seat selection"],["Travel tax"],["eTravel registration"],["Travel insurance"],["COE, client contract, pay slips or invoices"],["Statement of account"],["Flight itinerary"],["Online check-in"],["Hotel booking"]]},
