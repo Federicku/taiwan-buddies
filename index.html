@@ -134,6 +134,9 @@ section{margin-top:34px}
 .owe .neg{color:var(--red)}.owe .pos{color:#2E6B3A}.owe .zero{color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin:10px 0 0}
 
+.warn{border-left:6px solid var(--red);padding:12px 14px;margin:0 0 14px}
+.warn b{display:block;font-size:15px}.warn span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.chk span a{display:inline-block;margin-top:4px;font:800 13px/1.2 var(--b);color:var(--red)}
 .chk{padding:4px 14px}
 .chk h3{margin:12px 0 2px;font:400 19px/1.2 var(--d);letter-spacing:.3px}
 .chk label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed #9A9AA6;cursor:pointer;font-size:15px}
@@ -185,6 +188,14 @@ footer p{margin:4px 0}
 <nav class="nav" aria-label="Trip days and sections"><div class="scroll" id="rail"></div></nav>
 
 <main class="wrap">
+<section id="air" class="air">
+<div class="h2"><h2>Airport steps</h2></div>
+<p class="lead">Do these in order. Tap a box when it's done.</p>
+<div class="card warn"><b>Do first: lucky draw sign-up, by Sat, Jan 9</b><span>Only if you've been to Taiwan since 2023. Each of you adds one first-timer as your companion, so three pairs cover all six.</span></div>
+<p class="pc" id="airp"></p>
+<div class="card chk" id="airl"></div>
+<p class="note">Ticks are saved on this phone only.</p>
+</section>
 <div class="card next" id="next"></div>
 
 <section id="plan">
@@ -447,7 +458,7 @@ else{n.textContent="歡迎回家";l.textContent="welcome home";}}
 
 /* rail */
 document.getElementById("rail").innerHTML=DAYS.map((d,i)=>{const x=dt(d.date);return `<a href="#d${i}" style="--c:${d.color}" class="${i===todayIdx?"on":""}"><i>${x.getUTCDate()}</i><small>${WK[x.getUTCDay()]}</small></a>`;}).join("")+
-[["money","₱","Money"],["book","✓","Book"],["pack","🧳","Pack"],["say","話","Say"]].map(x=>`<a class="x" href="#${x[0]}"><i>${x[1]}</i><small>${x[2]}</small></a>`).join("");
+[["air","✈","Airport"],["money","₱","Money"],["book","✓","Book"],["pack","🧳","Pack"],["say","話","Say"]].map(x=>`<a class="x" href="#${x[0]}"><i>${x[1]}</i><small>${x[2]}</small></a>`).join("");
 
 /* days */
 function stopHTML(i,j,s){const key=i+(i===5&&planB?"b":"")+"-"+j,isDone=!!done[key];
@@ -512,9 +523,21 @@ const BOOK=[
  ["Lockers at Chiayi HSR","Jan 18, confirm they exist"]];
 const PACK=CHECK.filter(g=>g.g!=="Book and confirm").concat([{g:"Taiwan extras",items:[["Warm jacket and layers","Alishan and Hehuanshan are near freezing"],["Umbrella","Taipei is rainy in January"],["EasyCard","Buy at Kaohsiung Airport MRT"],["Glue stick","For the journal photos"]]}]);
 function checklist(elId,progId,key,groups){const saved=store.get(key,{}),el=document.getElementById(elId),pr=document.getElementById(progId);
- let n=0;el.innerHTML=groups.map((g,gi)=>(g.g?`<h3>${esc(g.g)}</h3>`:"")+g.items.map((it,ii)=>{const id=key+"-"+gi+"-"+ii;n++;return `<label><input type="checkbox" data-id="${id}" ${saved[id]?"checked":""}><span>${esc(it[0])}${it[1]?`<small>${esc(it[1])}</small>`:""}</span></label>`;}).join("")).join("");
+ let n=0;el.innerHTML=groups.map((g,gi)=>(g.g?`<h3>${esc(g.g)}</h3>`:"")+g.items.map((it,ii)=>{const id=key+"-"+gi+"-"+ii;n++;return `<label><input type="checkbox" data-id="${id}" ${saved[id]?"checked":""}><span>${esc(it[0])}${it[1]?`<small>${esc(it[1])}</small>`:""}${it[2]?`<a href="${it[2]}" target="_blank" rel="noopener">Open ${esc(it[2].replace(/^https?:\/\//,"").replace(/\/$/,""))} ↗</a>`:""}</span></label>`;}).join("")).join("");
  const upd=()=>{const c=el.querySelectorAll("input:checked").length;pr.textContent=`${c} of ${n} done`;};
  el.addEventListener("change",e=>{saved[e.target.dataset.id]=e.target.checked;store.set(key,saved);upd();renderNext();});upd();}
+const AIR=[
+ {g:"Leaving Manila · NAIA T1, 3 PM",items:[
+  ["Pay the travel tax (₱1,620)","Pay in the eGov PH app or at the TIEZA counter at T1. A bill to scrap it is in the Senate, so check it still applies before you pay.","https://tieza.gov.ph/"],
+  ["eTravel","Fill it in from 3:00 PM on Jan 13 (it opens 72 hours before the flight). Do the travel tax first, then screenshot the QR code.","https://etravel.gov.ph/"],
+  ["Boarding pass","AirAsia Z2 132, booking WEWQRJ. Check in on the AirAsia app and screenshot the pass. Be at T1 by 12:00 noon."],
+  ["Immigration","Passport valid 6+ months, eTravel QR, return ticket (5J 311) and hotel bookings on your phone. First-timers: bring your company ID and leave approval in case the officer asks."]]},
+ {g:"Landing in Kaohsiung · 5 PM",items:[
+  ["Taiwan Arrival Card","Fill it in online from Jan 13 (within 3 days of landing). It's free, so skip any site that asks you to pay. No visa needed: Filipinos get 14 days visa-free.","https://twac.immigration.gov.tw/"],
+  ["Lucky draw sign-up (by Jan 9)","Repeat visitors register 7 to 90 days before landing and add one first-timer each. Prize: NT$5,000, plus NT$3,000 for the companion.","https://5000.taiwan.net.tw/"],
+  ["If you win: claim at 7-Eleven","The email tells you what to upload within 24 hours of landing. Then show the QR at a 7-Eleven to load the credit onto an EasyCard or iPASS. You'll need one card per winner."]]}
+];
+checklist("airl","airp","twb-air",AIR);
 checklist("bookl","bookp","twb-book",[{g:"",items:BOOK}]);
 checklist("packl","packp","twb-pack",PACK);
 
