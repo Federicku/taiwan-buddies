@@ -146,6 +146,7 @@ section{margin-top:34px}
 .chk span small{display:block;font-size:13px;color:var(--muted)}
 .pc{font:900 14px/1 var(--b);color:var(--muted);margin:0 0 10px}
 
+.sub{font:800 17px/1.2 var(--d,inherit);margin:22px 0 10px}
 .cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .cl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}
 .cl b{display:block;font-weight:900}
@@ -216,6 +217,8 @@ footer p{margin:4px 0}
 <div class="card"><div class="bars" id="bars"></div><div class="tot"><b id="ptot"></b><span>per person, planned so far</span></div></div>
 <div class="card" style="margin-top:18px"><div class="pass"><div class="band" style="--c:var(--navy)"><span>WHO OWES WHOM</span><span>FLIGHTS</span></div></div><ul class="owe" id="owe"></ul></div>
 <p class="note" id="paynote"></p>
+<h3 class="sub">Paying in Taiwan</h3>
+<ul class="cl" id="payt"></ul>
 </section>
 
 <section id="book">
@@ -290,9 +293,9 @@ const DAYS=[
   S("13:00","13:06","Alishan → Zhaoping Station","Zhaoping Line. NT$100 per person.",{zh:"沼平車站",map:"Zhaoping Station Alishan",link:["Train schedule","https://afrch.forest.gov.tw/EN/0000300"]}),
   S("13:06","15:00","Forest walk: Zhaoping to Shenmu","About 2 hours with photo stops.",{items:["Zhaoping Park","Sister Ponds","Three Generation Tree","Shouzhen Temple","Giant Tree Trail","Shenmu Station"],zh:"姊妹潭",map:"Sister Ponds Alishan"}),
   S("15:20","15:27","Shenmu → Alishan Station","Shenmu Line. NT$100 per person.",{zh:"神木車站",map:"Shenmu Station Alishan"}),
-  S("15:30","16:30","Alishan Transport Station","Bus terminal by 7-Eleven. Snacks and souvenirs."),
-  S("16:30","19:00","Alishan → Chiayi HSR","Bus 7329 straight to Chiayi HSR.",{t:1,link:["Return bus","https://alishan.welcometw.com/tour/EAqz?lang=en_US"]}),
-  S("19:00","20:00","Dinner and luggage pickup"),
+  S("15:30","16:20","Alishan Transport Station","Bus terminal by 7-Eleven. Snacks and souvenirs. Be at the bus stop by 4:20 PM."),
+  S("16:40","19:10","Alishan → Chiayi HSR","Bus 7329 at 4:40 PM, the last bus down. Reserve seats ahead (no standing).",{t:1,link:["Return bus","https://alishan.welcometw.com/tour/EAqz?lang=en_US"]}),
+  S("19:10","20:00","Dinner and luggage pickup"),
   S("20:00","21:30","Chiayi HSR → Taipei","HSR to Taipei Main Station.",{t:1,zh:"台北車站",map:"Taipei Main Station"}),
   S("21:30","22:00","Taipei Main → Hotel","Check in and rest.",{zh:HOTEL.zh,map:HOTEL.map})]},
  {date:"2027-01-19",title:"Old Taipei and Shilin",quip:"Temples at breakfast, dumplings at lunch, night market for dinner.",color:"#1F2E5A",ico:"bun",sleep:"Home in 福星里",route:["Longshan","CKS Hall","Din Tai Fung","Shilin"],stops:[
@@ -541,8 +544,17 @@ checklist("airl","airp","twb-air",AIR);
 checklist("bookl","bookp","twb-book",[{g:"",items:BOOK}]);
 checklist("packl","packp","twb-pack",PACK);
 
+/* paying */
+const PAYT=[["Cash for the small stuff","Night markets, street food, small noodle shops and some taxis are cash only. Keep about NT$2,000–3,000 on you.","Cash"],
+["EasyCard for getting around","MRT, buses, the Alishan bus and 7-Eleven. Top it up with cash at any 7-Eleven or MRT station.","Card"],
+["Cards where they're taken","Hotels, malls, Din Tai Fung, convenience stores. A travel card like Wise loses less on the exchange than a peso card.","Card"],
+["Always pick TWD","If a card machine or ATM asks PHP or TWD, choose TWD. Choosing PHP costs more.","Tip"],
+["ATM cash: fewer, bigger withdrawals","Most cards give only a few free withdrawals a month, so take out more at once. A physical card is needed.","Tip"],
+["GCash as backup","Scan to pay works only at Alipay+ shops and needs a Fully Verified account. Don't count on it at stalls.","Backup"]];
+document.getElementById("payt").innerHTML=PAYT.map(c=>`<li class="card"><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div><em>${c[2]}</em></li>`).join("");
+
 /* backups */
-const CL=[["Nantou road closed by snow","Switch Day 5 to Plan B: Taichung, with the toggle on that day","Jan 21"],["Shifen Waterfall","Last entry 4:30 PM. Cut time at Heping or Zhengbin if late","Jan 20"],["Maokong Gondola","Stops in heavy rain. Take a taxi up to the tea houses instead","Jan 22"],["Tamsui ferry cancelled","Take the Danhai Light Rail to Fisherman's Wharf","Jan 23"],["Beitou Hot Spring Museum","Closed for renovation until about Oct 2027. Plum Garden and Thermal Valley are open","Jan 24"],["Alishan bus or HSR late","Times are tentative. Confirm the day before","Jan 18"]];
+const CL=[["Nantou road closed by snow","Switch Day 5 to Plan B: Taichung, with the toggle on that day","Jan 21"],["Shifen Waterfall","Last entry 4:30 PM. Cut time at Heping or Zhengbin if late","Jan 20"],["Missed the 4:40 PM Alishan bus","It's the last bus down. Ask at the Alishan bus station for a taxi to Chiayi HSR, then take a later HSR","Jan 18"],["Maokong Gondola","Stops in heavy rain. Take a taxi up to the tea houses instead","Jan 22"],["Tamsui ferry cancelled","Take the Danhai Light Rail to Fisherman's Wharf","Jan 23"],["Beitou Hot Spring Museum","Closed for renovation until about Oct 2027. Plum Garden and Thermal Valley are open","Jan 24"],["Alishan bus or HSR late","Times are tentative. Confirm the day before","Jan 18"]];
 document.getElementById("cl").innerHTML=CL.map(c=>`<li class="card"><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div><em>${c[2]}</em></li>`).join("");
 
 /* phrases */
